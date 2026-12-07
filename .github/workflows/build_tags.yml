@@ -40,7 +40,7 @@ jobs:
         with:
           php-version: '8.5'
           extensions: mbstring, intl, uuid
-          tools: box:4.7.0
+          tools: box:4.7.1
       -
         name: Build blackfire-player.phar
         run: |
