@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Rector\Arguments\Rector\ClassMethod\ArgumentAdderRector;
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
@@ -9,7 +10,6 @@ use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
 use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
-use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\Config\RectorConfig;
 use Rector\Php84\Rector\Foreach_\ForeachToArrayAnyRector;
 use Rector\Php84\Rector\Foreach_\ForeachToArrayFindKeyRector;
@@ -43,8 +43,6 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
         naming: false, // do not enable, it changes variable name and break auto-wiring
-        instanceOf: true,
-        earlyReturn: true,
         carbon: false, // do not enable, it replaces time functions with \Carbon lib
         rectorPreset: true,
         phpunitCodeQuality: true,
@@ -84,7 +82,6 @@ return RectorConfig::configure()
 
         // injected by codingStyle preset
         CatchExceptionNameMatchingTypeRector::class,
-        NewlineAfterStatementRector::class,
         NewlineBeforeNewAssignSetRector::class,
         SplitDoubleAssignRector::class,
         NewlineBetweenClassLikeStmtsRector::class,
@@ -95,4 +92,7 @@ return RectorConfig::configure()
 
         // injected by phpunitCodeQuality preset
         AssertEmptyNullableObjectToAssertInstanceofRector::class,
+
+        // injected by symfony sets
+        ArgumentAdderRector::class, // re-prints already present `T|null` params as `?T`, conflicting with php-cs-fixer nullable_type_declaration
     ]);
