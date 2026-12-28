@@ -17,12 +17,12 @@ use Sentry\Breadcrumb;
 use Sentry\EventHint;
 use Sentry\EventId;
 use Sentry\Severity;
-use Sentry\State\Scope;
+use Sentry\State\IsolationScope;
 
 use function Sentry\addBreadcrumb;
 use function Sentry\captureException;
 use function Sentry\captureMessage;
-use function Sentry\configureScope;
+use function Sentry\configureIsolationScope;
 use function Sentry\init;
 
 /**
@@ -43,11 +43,10 @@ class SentrySupport
             'max_breadcrumbs' => 50,
             'release' => $version,
             'error_types' => \E_ALL & ~\E_DEPRECATED & ~\E_USER_DEPRECATED,
-            'send_default_pii' => true,
             'max_value_length' => 4096,
         ]);
 
-        configureScope(static function (Scope $scope) use ($transactionId): void {
+        configureIsolationScope(static function (IsolationScope $scope) use ($transactionId): void {
             $scope->setTag('transaction_id', $transactionId);
         });
 

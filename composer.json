@@ -28,7 +28,7 @@
         "mtdowling/jmespath.php": "^2.2",
         "nyholm/psr7": "^1.6",
         "psr/log": "^3.0",
-        "sentry/sentry": "^4.0",
+        "sentry/sentry": "^5.0",
         "symfony/console": "^8.2",
         "symfony/css-selector": "^8.2",
         "symfony/dom-crawler": "^8.2",
